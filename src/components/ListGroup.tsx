@@ -1,18 +1,41 @@
-import React from 'react';
 
-const ListGroup: React.FC = () => {
-    const departments: string[] = ['Administration', 'Nursing', 'Pharmacy'];
+import React, { useState } from 'react';
 
-    return (
-        <>
-            <h3>Departments</h3>
-            <ul className="list-group">
-                {departments.map((department, index)=>(
-                    <li key={index} className="list-group-item">
-                        {department}
-                    </li>
-                ))}
-            </ul>
-        </>
-    )
-} 
+interface ListGroupProps {
+  heading: string;
+  items: string[];
+  onItemClick: (item: string) => void;
+}
+
+const ListGroup: React.FC<ListGroupProps> = ({
+  heading,
+  items,
+  onItemClick,
+}) => {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  return (
+    <>
+      <h3>{heading}</h3>
+
+      <ul className="list-group">
+        {items.map((item, index) => (
+          <li
+            key={index}
+            className={`list-group-item ${
+              selectedIndex === index ? 'active' : ''
+            }`}
+            onClick={() => {
+              setSelectedIndex(index);
+              onItemClick(item);
+            }}
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+};
+
+export default ListGroup;
